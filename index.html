@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Своя атмосфера — школа вокала и развития в Брянске</title>
+  <meta name="description" content="Школа вокала и развития «Своя атмосфера» в Брянске: вокал, гитара, актёрское мастерство для взрослых и детей. Квартирники и выступления на больших сценах. ул. Фокина, 14, 2 этаж. +7 (929) 022-08-22.">
+  <meta property="og:title" content="Своя атмосфера — школа вокала и развития в Брянске">
+  <meta property="og:description" content="Вокал, гитара и актёрское мастерство с нуля для взрослых и детей. Квартирники на Фокина, 14 и выступления на больших сценах города.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0D0D12">
+  <link rel="icon" type="image/jpeg" href="./images/logo-vk.jpg">
+
+  <!-- Шрифты: Montserrat для заголовков, Inter для текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS через CDN (без сборки) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0D0D12',
+            graphite: '#16161F',
+            gold: '#D4AF37',
+            ember: '#F59E0B',
+            snow: '#F8FAFC'
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+
+    html { scroll-behavior: smooth; }
+    body { background: #0D0D12; overflow-x: hidden; }
+    section[id] { scroll-margin-top: 6.5rem; }
+
+    ::selection { background: #D4AF37; color: #0D0D12; }
+
+    :focus-visible {
+      outline: 2px solid rgba(212, 175, 55, .8);
+      outline-offset: 3px;
+    }
+
+    /* Тонкая сценическая «пыль» поверх фона */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+      opacity: .032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .gold-text {
+      background: linear-gradient(100deg, #F8E7A8 0%, #D4AF37 38%, #F59E0B 72%, #E8C766 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Кнопки */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      border-radius: 9999px;
+      padding: .9rem 1.5rem;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: #171204;
+      background: linear-gradient(135deg, #F7E3A1 0%, #D4AF37 45%, #F59E0B 100%);
+      box-shadow: 0 10px 35px -10px rgba(212, 175, 55, .55), inset 0 1px 0 rgba(255, 255, 255, .45);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 45px -10px rgba(245, 158, 11, .6);
+      filter: saturate(1.06);
+    }
+    .btn-gold:active { transform: translateY(0); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      border-radius: 9999px;
+      padding: .85rem 1.4rem;
+      font-size: .875rem;
+      font-weight: 500;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .03);
+      transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(212, 175, 55, .45);
+      background: rgba(212, 175, 55, .07);
+      color: #F5D77A;
+      transform: translateY(-1px);
+    }
+
+    /* Ссылки в шапке */
+    .nav-link {
+      position: relative;
+      font-size: .875rem;
+      color: #CBD5E1;
+      transition: color .25s ease;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, #D4AF37, #F59E0B);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .nav-link:hover { color: #F5D77A; }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: #D4AF37;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37);
+    }
+
+    /* Появление блоков при скролле */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+      will-change: opacity, transform;
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Эквалайзер в карточке героя */
+    .eq { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+    .eq span {
+      display: block;
+      width: 3px;
+      height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F7E3A1, #D4AF37);
+      animation: eq 1.25s ease-in-out infinite;
+    }
+    .eq span:nth-child(2) { animation-delay: .18s; }
+    .eq span:nth-child(3) { animation-delay: .36s; }
+    .eq span:nth-child(4) { animation-delay: .1s; }
+    .eq span:nth-child(5) { animation-delay: .28s; }
+
+    @keyframes eq {
+      0%, 100% { height: 30%; }
+      50% { height: 100%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .float { animation: float 7s ease-in-out infinite; }
+    .float-slow { animation: float 9s ease-in-out infinite; }
+
+    /* Фото-карточки: увеличиваем изображение, а не контейнер */
+    .photo-card img { transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
+    .photo-card:hover img { transform: scale(1.06); }
+
+    /* Декоративная «медаль» на случай, если фото ещё не добавлено */
+    .photo-icon {
+      padding: 1.15rem;
+      border: 1px solid rgba(212, 175, 55, .22);
+      border-radius: 9999px;
+      background: rgba(212, 175, 55, .05);
+      box-shadow: inset 0 0 32px rgba(212, 175, 55, .1);
+      filter: drop-shadow(0 0 28px rgba(212, 175, 55, .28));
+    }
+    .photo-media::before {
+      content: "";
+      position: absolute;
+      inset: -15%;
+      pointer-events: none;
+      background:
+        conic-gradient(from 210deg at 50% -10%, transparent 0deg, rgba(212, 175, 55, .12) 26deg, transparent 56deg),
+        radial-gradient(60% 45% at 72% 18%, rgba(255, 255, 255, .06), transparent 70%);
+    }
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255, 255, 255, .05), transparent 38%);
+    }
+
+    /* Уведомление */
+    #toast { transition: opacity .3s ease, transform .3s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .eq span, .float, .float-slow { animation: none; }
+      .photo-card img, .btn-gold, .btn-ghost { transition: none; }
+      .photo-card:hover img { transform: none; }
+    }
+  </style>
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="bg-ink font-body text-snow antialiased">
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-ink/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+
+      <a href="#about" class="group flex items-center gap-3" aria-label="Своя атмосфера — к началу страницы">
+        <span class="grid h-10 w-10 place-items-center rounded-xl border border-gold/30 bg-gradient-to-br from-gold/20 to-transparent transition group-hover:border-gold/60">
+          <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-[13px] font-extrabold uppercase tracking-[0.16em] sm:text-sm">Своя атмосфера</span>
+          <span class="block text-[9px] uppercase tracking-[0.2em] text-slate-400 sm:text-[10px]">школа вокала и развития</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Основная навигация">
+        <a href="#about" class="nav-link">О школе</a>
+        <a href="#gallery" class="nav-link">Фото и атмосфера</a>
+        <a href="#booking" class="nav-link">Записаться</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Кнопка «Позвонить» -->
+        <a href="tel:+79290220822" class="btn-gold hidden !px-4 !py-2.5 sm:inline-flex">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Позвонить
+        </a>
+
+        <!-- Компактная кнопка звонка для мобильных -->
+        <a href="tel:+79290220822" class="grid h-10 w-10 place-items-center rounded-xl border border-gold/30 bg-gold/5 text-gold transition hover:bg-gold/10 sm:hidden" aria-label="Позвонить в школу">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </a>
+
+        <button id="menuBtn" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-snow transition hover:border-gold/40 hover:text-gold md:hidden" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <svg id="menuIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg id="closeIcon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobileMenu" class="hidden border-t border-white/5 bg-ink/95 backdrop-blur-xl md:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6" aria-label="Мобильная навигация">
+        <a href="#about" class="border-b border-white/5 py-3 text-sm text-slate-300 transition hover:text-gold">О школе</a>
+        <a href="#gallery" class="border-b border-white/5 py-3 text-sm text-slate-300 transition hover:text-gold">Фото и атмосфера</a>
+        <a href="#booking" class="border-b border-white/5 py-3 text-sm text-slate-300 transition hover:text-gold">Записаться</a>
+        <a href="tel:+79290220822" class="btn-gold mt-4">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Позвонить
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= БЛОК 1. ГЛАВНАЯ И О ШКОЛЕ ================= -->
+    <section id="about" class="relative overflow-hidden">
+      <!-- Мягкое тёплое свечение фона -->
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute -left-40 -top-48 h-[38rem] w-[38rem] rounded-full bg-gold/10 blur-[130px]"></div>
+        <div class="absolute -right-48 top-20 h-[32rem] w-[32rem] rounded-full bg-violet-600/10 blur-[130px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.08),transparent_55%)]"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+
+          <div class="reveal">
+            <p class="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/5 px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+              Брянск · Фокина, 14
+            </p>
+
+            <h1 class="mt-6 font-display text-[2.1rem] font-extrabold leading-[1.07] tracking-tight sm:text-5xl lg:text-[3.75rem] xl:text-[4.2rem]">
+              Открой в себе талант петь
+              <span class="gold-text block">в своей атмосфере</span>
+            </h1>
+
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Школа вокала и развития в Брянске. Учим с нуля взрослых и детей вокалу, гитаре
+              и актёрскому мастерству, собираем уютные квартирники на Фокина, 14
+              и выводим учеников на большие сцены города.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#booking" class="btn-gold">
+                Записаться на пробный урок
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+              <a href="#gallery" class="btn-ghost">
+                <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                  <path d="M21 15l-5-5L5 20"></path>
+                </svg>
+                Фото и атмосфера
+              </a>
+            </div>
+
+            <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-slate-400">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+              Первое занятие — знакомство, диагностика голоса и первые шаги. Без опыта и «особых данных».
+            </p>
+          </div>
+
+          <!-- Карточка с логотипом школы -->
+          <div class="reveal" data-delay="120">
+            <div class="relative mx-auto w-full max-w-[25rem] lg:ml-auto">
+              <div class="absolute -inset-8 rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
+
+              <div class="relative rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.07] via-graphite to-ink p-4 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] sm:p-5">
+                <div class="flex items-center justify-between px-2 pb-4">
+                  <span class="text-[10px] uppercase tracking-[0.24em] text-slate-400">школа вокала и развития</span>
+                  <div class="eq" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <!-- ЛОГОТИП: файл скачан из официальной группы ВК.
+                     Чтобы заменить — положите свой файл в ./images/ и поменяйте src ниже. -->
+                <div class="relative overflow-hidden rounded-[1.4rem] border border-gold/20">
+                  <img src="./images/logo-vk.jpg"
+                       alt="Логотип школы вокала и развития «Своя атмосфера»"
+                       class="aspect-square w-full object-cover"
+                       onerror="this.style.display='none'">
+                  <div class="pointer-events-none absolute inset-0 rounded-[1.4rem] ring-1 ring-inset ring-white/10"></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 px-2 pt-4">
+                  <div>
+                    <p class="font-display text-sm font-semibold">Своя атмосфера</p>
+                    <p class="mt-0.5 text-xs text-slate-400">ул. Фокина, 14 · 2 этаж</p>
+                  </div>
+                  <a href="tel:+79290220822" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/30 text-gold transition hover:bg-gold/10" aria-label="Позвонить в школу">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Плавающие бейджи направлений -->
+              <div class="float absolute -left-4 top-32 hidden items-center gap-2 rounded-full border border-gold/25 bg-ink/90 px-3.5 py-2 text-xs text-snow shadow-[0_10px_30px_-10px_rgba(212,175,55,0.5)] backdrop-blur sm:flex">
+                <svg class="h-3.5 w-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                  <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path>
+                </svg>
+                Вокал
+              </div>
+              <div class="float-slow absolute -right-3 top-1/2 hidden items-center gap-2 rounded-full border border-white/10 bg-graphite/95 px-3.5 py-2 text-xs text-slate-200 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)] backdrop-blur sm:flex">
+                <svg class="h-3.5 w-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                Гитара
+              </div>
+              <div class="float absolute -left-6 bottom-24 hidden items-center gap-2 rounded-full border border-white/10 bg-graphite/95 px-3.5 py-2 text-xs text-slate-200 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)] backdrop-blur sm:flex">
+                <svg class="h-3.5 w-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.7-6.3 4.7L8 14 2 9.4h7.6L12 2z"></path>
+                </svg>
+                Путь артиста
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Короткие факты -->
+        <div class="reveal mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] sm:grid-cols-4">
+          <div class="bg-ink/90 p-5">
+            <p class="font-display text-2xl font-bold text-gold">4</p>
+            <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-slate-400">направления</p>
+          </div>
+          <div class="bg-ink/90 p-5">
+            <p class="font-display text-2xl font-bold text-gold">10–21</p>
+            <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-slate-400">ежедневно</p>
+          </div>
+          <div class="bg-ink/90 p-5">
+            <p class="font-display text-2xl font-bold text-gold">0+</p>
+            <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-slate-400">с нуля, без опыта</p>
+          </div>
+          <div class="bg-ink/90 p-5">
+            <p class="font-display text-2xl font-bold text-gold">Сцена</p>
+            <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-slate-400">квартирники и концерты</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= БЛОК 2. ФОТО И ЖИЗНЬ ШКОЛЫ ================= -->
+    <section id="gallery" class="relative border-t border-white/5 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">Фото и жизнь школы</p>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            Атмосфера, которую <span class="gold-text">хочется петь</span>
+          </h2>
+          <p class="mt-4 text-slate-400">
+            Занятия, репетиции, квартирники и выходы на сцену — небольшие кадры большой музыкальной жизни.
+          </p>
+        </div>
+
+        <!--
+          ФОТО: замените пути к файлам ниже на реальные фотографии школы.
+          Сейчас используются ./images/photo1.jpg ... ./images/photo6.jpg.
+          Если файла нет — карточка автоматически показывает аккуратный
+          тёмно-золотой градиент (он задан в style у каждого блока).
+          Рекомендуемый размер: 1200×1500 px, формат JPG/WebP.
+        -->
+        <div class="reveal mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+          <!-- Фото 1 -->
+          <figure class="photo-card group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-graphite transition-colors duration-500 hover:border-gold/40">
+            <div class="photo-media relative aspect-[4/5] overflow-hidden" style="background: radial-gradient(120% 90% at 15% 0%, rgba(212,175,55,.55), transparent 60%), radial-gradient(90% 70% at 90% 100%, rgba(245,158,11,.18), transparent 60%), linear-gradient(150deg,#302312 0%,#1c1813 48%,#101014 100%);">
+              <svg class="photo-icon absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-[0.22]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path>
+              </svg>
+              <img src="./images/photo1.jpg" alt="Квартирник школы «Своя атмосфера» на Фокина, 14" loading="lazy" decoding="async"
+                   class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-gold/90">Квартирник</span>
+                <p class="mt-1 font-display text-lg font-semibold leading-tight">Фокина, 14</p>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Фото 2 -->
+          <figure class="photo-card group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-graphite transition-colors duration-500 hover:border-gold/40">
+            <div class="photo-media relative aspect-square overflow-hidden" style="background: radial-gradient(100% 90% at 85% 10%, rgba(245,158,11,.45), transparent 62%), linear-gradient(160deg,#2b2114,#1a1b23 55%,#0f0f14);">
+              <svg class="photo-icon absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-[0.22]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <img src="./images/photo2.jpg" alt="Ученики школы на отчётном концерте" loading="lazy" decoding="async"
+                   class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-gold/90">Концерт</span>
+                <p class="mt-1 font-display text-lg font-semibold leading-tight">На большой сцене</p>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Фото 3 -->
+          <figure class="photo-card group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-graphite transition-colors duration-500 hover:border-gold/40">
+            <div class="photo-media relative aspect-[3/4] overflow-hidden" style="background: radial-gradient(120% 100% at 50% 100%, rgba(212,175,55,.4), transparent 62%), linear-gradient(150deg,#261c12,#0f0f14);">
+              <svg class="photo-icon absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-[0.22]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.7-6.3 4.7L8 14 2 9.4h7.6L12 2z"></path>
+              </svg>
+              <img src="./images/photo3.jpg" alt="Вокальная студия: занятие по постановке голоса" loading="lazy" decoding="async"
+                   class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-gold/90">Студия</span>
+                <p class="mt-1 font-display text-lg font-semibold leading-tight">Работа с голосом</p>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Фото 4 -->
+          <figure class="photo-card group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-graphite transition-colors duration-500 hover:border-gold/40">
+            <div class="photo-media relative aspect-[4/3] overflow-hidden" style="background: radial-gradient(100% 100% at 0% 100%, rgba(245,158,11,.42), transparent 60%), linear-gradient(140deg,#2c2013,#17171f);">
+              <svg class="photo-icon absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-[0.22]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <img src="./images/photo4.jpg" alt="Занятие по гитаре с нуля" loading="lazy" decoding="async"
+                   class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-gold/90">Гитара</span>
+                <p class="mt-1 font-display text-lg font-semibold leading-tight">С нуля до первых песен</p>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Фото 5 -->
+          <figure class="photo-card group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-graphite transition-colors duration-500 hover:border-gold/40">
+            <div class="photo-media relative aspect-[3/4] overflow-hidden" style="background: radial-gradient(90% 80% at 100% 0%, rgba(139,92,246,.32), transparent 60%), radial-gradient(80% 70% at 0% 100%, rgba(212,175,55,.28), transparent 60%), linear-gradient(150deg,#251d2e,#101014);">
+              <svg class="photo-icon absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-[0.22]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"></path>
+              </svg>
+              <img src="./images/photo5.jpg" alt="Урок актёрского мастерства в школе «Своя атмосфера»" loading="lazy" decoding="async"
+                   class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-gold/90">Актёрское мастерство</span>
+                <p class="mt-1 font-display text-lg font-semibold leading-tight">Свобода на сцене</p>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Фото 6 -->
+          <figure class="photo-card group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-graphite transition-colors duration-500 hover:border-gold/40">
+            <div class="photo-media relative aspect-square overflow-hidden" style="background: radial-gradient(120% 90% at 50% 0%, rgba(212,175,55,.5), transparent 65%), linear-gradient(160deg,#2b2213,#0f0f14);">
+              <svg class="photo-icon absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-[0.22]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path>
+              </svg>
+              <img src="./images/photo6.jpg" alt="Атмосфера занятий и выступлений школы" loading="lazy" decoding="async"
+                   class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-gold/90">Атмосфера</span>
+                <p class="mt-1 font-display text-lg font-semibold leading-tight">Свои люди, свой звук</p>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- ССЫЛКА НА ГРУППУ ВК (фото и афиша) -->
+        <div class="reveal mt-10 flex justify-center">
+          <a href="https://vk.ru/svoyaatmosfera32" target="_blank" rel="noopener noreferrer"
+             class="group inline-flex items-center gap-3 rounded-full border border-gold/30 bg-gold/[0.06] px-5 py-3 text-sm font-medium text-snow transition hover:border-gold/60 hover:bg-gold/10 hover:shadow-[0_0_40px_-12px_rgba(212,175,55,.7)]">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-gold/15 font-display text-[10px] font-bold tracking-wide text-gold">VK</span>
+            <span>Смотреть больше фото и афишу в ВКонтакте</span>
+            <svg class="h-4 w-4 text-gold transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= БЛОК 3. ЗАПИСЬ НА ПРОБНОЕ ЗАНЯТИЕ ================= -->
+    <section id="booking" class="relative overflow-hidden border-t border-white/5 py-20 sm:py-24">
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-[130px]"></div>
+        <div class="absolute -left-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-violet-600/10 blur-[120px]"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
+
+          <div class="reveal flex flex-col justify-center">
+            <p class="eyebrow">Пробное занятие</p>
+            <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+              Запишись на <span class="gold-text">пробное занятие</span>
+            </h2>
+            <p class="mt-4 max-w-lg text-slate-400">
+              Познакомимся, послушаем голос и подберём направление. Позвоните или соберите
+              заявку за несколько секунд — останется отправить её в сообщения сообщества.
+            </p>
+
+            <div class="mt-8">
+              <p class="text-[10px] uppercase tracking-[0.24em] text-slate-500">Телефон школы</p>
+              <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a href="tel:+79290220822" class="font-display text-2xl font-extrabold tracking-tight text-snow transition hover:text-gold sm:text-3xl">
+                  +7 (929) 022-08-22
+                </a>
+                <button id="copyPhone" type="button" class="btn-ghost !px-4 !py-2.5 text-xs">
+                  <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Скопировать номер
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-3 text-sm text-slate-400 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                г. Брянск, ул. Фокина, 14 <span class="text-slate-500">· 2 этаж</span>
+              </span>
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                Ежедневно 10:00–21:00
+              </span>
+            </div>
+          </div>
+
+          <!-- Мини-конструктор заявки -->
+          <div class="reveal" data-delay="120">
+            <div class="rounded-[2rem] border border-gold/15 bg-gradient-to-b from-white/[0.06] to-graphite p-5 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] sm:p-7">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.24em] text-gold">Мини-заявка</p>
+                  <p class="mt-1 font-display text-lg font-semibold">Соберём сообщение вместе</p>
+                </div>
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-gold">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+                    <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Направление -->
+              <fieldset class="mt-6">
+                <legend class="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">1. Направление</legend>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="direction" value="Вокал" class="peer sr-only" checked>
+                    <span class="flex h-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3 text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      <svg class="h-4 w-4 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                        <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"></path>
+                      </svg>
+                      Вокал
+                    </span>
+                  </label>
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="direction" value="Гитара" class="peer sr-only">
+                    <span class="flex h-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3 text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      <svg class="h-4 w-4 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                      </svg>
+                      Гитара
+                    </span>
+                  </label>
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="direction" value="Актёрское мастерство" class="peer sr-only">
+                    <span class="flex h-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3 text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      <svg class="h-4 w-4 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"></path>
+                      </svg>
+                      Актёрское мастерство
+                    </span>
+                  </label>
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="direction" value="Путь артиста" class="peer sr-only">
+                    <span class="flex h-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3 text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      <svg class="h-4 w-4 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.7-6.3 4.7L8 14 2 9.4h7.6L12 2z"></path>
+                      </svg>
+                      Путь артиста
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Время -->
+              <fieldset class="mt-5">
+                <legend class="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">2. Удобное время</legend>
+                <div class="mt-3 grid grid-cols-3 gap-2">
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="time" value="Утро (10:00–13:00)" class="peer sr-only">
+                    <span class="flex h-full flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] px-2 py-2.5 text-center text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      Утро
+                      <span class="mt-0.5 text-[10px] text-slate-500">10:00–13:00</span>
+                    </span>
+                  </label>
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="time" value="День (13:00–17:00)" class="peer sr-only">
+                    <span class="flex h-full flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] px-2 py-2.5 text-center text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      День
+                      <span class="mt-0.5 text-[10px] text-slate-500">13:00–17:00</span>
+                    </span>
+                  </label>
+                  <label class="relative cursor-pointer">
+                    <input type="radio" name="time" value="Вечер (17:00–21:00)" class="peer sr-only" checked>
+                    <span class="flex h-full flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] px-2 py-2.5 text-center text-sm text-slate-300 transition peer-checked:border-gold/60 peer-checked:bg-gold/10 peer-checked:text-snow peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60 hover:border-white/20">
+                      Вечер
+                      <span class="mt-0.5 text-[10px] text-slate-500">17:00–21:00</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="mt-5 rounded-xl border border-white/5 bg-ink/60 px-4 py-3">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-slate-500">Ваша заявка</p>
+                <p id="bookingSummary" class="mt-1 text-sm text-slate-200">Вокал · Вечер</p>
+              </div>
+
+              <button id="copyRequest" type="button" class="btn-gold mt-4 w-full !px-4 text-[13px] leading-tight sm:text-sm">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M9 7h8v8"></path>
+                </svg>
+                Скопировать заявку и перейти в ВК
+              </button>
+
+              <p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
+                Сообщение скопируется в буфер — останется вставить его в чат сообщества.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ПОДВАЛ ================= -->
+  <footer class="border-t border-white/5 bg-[#0A0A0E]">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+
+        <div>
+          <a href="#about" class="inline-flex items-center gap-3" aria-label="Своя атмосфера — наверх">
+            <!-- ЛОГОТИП В ПОДВАЛЕ: замените путь, если используете свой файл -->
+            <img src="./images/logo-vk.jpg" alt="" class="h-12 w-12 rounded-xl object-cover ring-1 ring-gold/30" onerror="this.style.display='none'">
+            <span>
+              <span class="block font-display text-sm font-extrabold uppercase tracking-[0.16em]">Своя атмосфера</span>
+              <span class="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-slate-500">школа вокала и развития</span>
+            </span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            Пространство, где голос звучит свободно, а музыка становится своей.
+          </p>
+          <a href="https://vk.ru/svoyaatmosfera32" target="_blank" rel="noopener noreferrer"
+             class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs text-slate-300 transition hover:border-gold/40 hover:text-gold">
+            <span class="grid h-6 w-6 place-items-center rounded-full bg-gold/15 font-display text-[9px] font-bold text-gold">VK</span>
+            Сообщество школы
+          </a>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold/80">Адрес</p>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            г. Брянск,<br>ул. Фокина, 14, 2 этаж
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold/80">График</p>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            Ежедневно<br>10:00–21:00
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold/80">Контакты</p>
+          <a href="tel:+79290220822" class="mt-4 block text-sm text-slate-300 transition hover:text-gold">+7 (929) 022-08-22</a>
+          <a href="https://vk.ru/svoyaatmosfera32" target="_blank" rel="noopener noreferrer" class="mt-2 block text-sm text-slate-300 transition hover:text-gold">vk.ru/svoyaatmosfera32</a>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-2 border-t border-white/5 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> Школа вокала и развития «Своя атмосфера»</p>
+        <p>Брянск · ул. Фокина, 14 · 2 этаж</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Уведомление (тост) -->
+  <div id="toast" role="status" aria-live="polite"
+       class="pointer-events-none fixed bottom-6 left-1/2 z-[100] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 translate-y-3 opacity-0">
+    <div class="flex items-center gap-2.5 rounded-full border border-gold/30 bg-graphite/95 px-5 py-3 text-sm text-snow shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] backdrop-blur">
+      <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
+        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span id="toastText">Номер скопирован!</span>
+    </div>
+  </div>
+
+  <script>
+    // ССЫЛКА НА ГРУППУ ВК: при смене адреса группы обновите её здесь
+    // и в ссылках внутри HTML (галерея, подвал, шапка).
+    const VK_URL = 'https://vk.ru/svoyaatmosfera32';
+    const PHONE_DISPLAY = '+7 (929) 022-08-22';
+
+    /* ---------- Мобильное меню ---------- */
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    }
+
+    menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    /* ---------- Появление блоков при скролле ---------- */
+    const reveals = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.dataset.delay || 0;
+            entry.target.style.transitionDelay = delay + 'ms';
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+
+    /* ---------- Копирование в буфер обмена ---------- */
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) { /* ниже резервный способ */ }
+
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    /* ---------- Тост ---------- */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+
+      toast.classList.remove('pointer-events-none', 'opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('pointer-events-none', 'opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3400);
+    }
+
+    /* ---------- Копирование телефона ---------- */
+    document.getElementById('copyPhone').addEventListener('click', async () => {
+      const ok = await copyText(PHONE_DISPLAY);
+      showToast(ok
+        ? 'Номер скопирован!'
+        : 'Номер: ' + PHONE_DISPLAY);
+    });
+
+    /* ---------- Мини-конструктор заявки ---------- */
+    const directions = document.querySelectorAll('input[name="direction"]');
+    const times = document.querySelectorAll('input[name="time"]');
+    const summary = document.getElementById('bookingSummary');
+
+    function getChoice(nodes) {
+      const checked = Array.from(nodes).find(node => node.checked);
+      return checked ? checked.value : '';
+    }
+
+    function updateSummary() {
+      const direction = getChoice(directions).split(' (')[0];
+      const time = getChoice(times).split(' (')[0];
+      summary.textContent = direction + ' · ' + time;
+    }
+
+    directions.forEach(node => node.addEventListener('change', updateSummary));
+    times.forEach(node => node.addEventListener('change', updateSummary));
+    updateSummary();
+
+    document.getElementById('copyRequest').addEventListener('click', async () => {
+      const direction = getChoice(directions);
+      const time = getChoice(times);
+
+      if (!direction || !time) {
+        showToast('Выберите направление и удобное время');
+        return;
+      }
+
+      const message =
+        'Здравствуйте! Хочу записаться на пробное занятие в школу «Своя атмосфера».\n\n' +
+        'Направление: ' + direction + '\n' +
+        'Удобное время: ' + time + '\n\n' +
+        'Подскажите, пожалуйста, свободные окошки.';
+
+      const ok = await copyText(message);
+
+      showToast(ok
+        ? 'Заявка скопирована! Открываем ВКонтакте…'
+        : 'Заявка готова! Открываем ВКонтакте…');
+
+      // Открываем группу в новой вкладке
+      const win = window.open(VK_URL, '_blank');
+      if (win) {
+        win.opener = null;
+      } else {
+        // Если браузер заблокировал всплывающее окно
+        setTimeout(() => { window.location.href = VK_URL; }, 900);
+      }
+    });
+
+    /* ---------- Год в подвале ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
