@@ -69,6 +69,45 @@
       color: transparent;
     }
 
+    /* Крупное название школы в первом экране (референс заказчика):
+       белая строка «Школа вокала и актёрского мастерства» плавно переходит
+       градиентом в золотой «логотип» — «Своя атмосфера» цвета бренда. */
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .45rem;
+    }
+    .brand-lockup__top {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(.66rem, 1.45vw, .88rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding-bottom: .06em;
+      background: linear-gradient(90deg, #F8FAFC 0%, #F8FAFC 26%, #EFD588 62%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-lockup__name {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.95rem, 4.6vw, 3.4rem);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.005em;
+      text-transform: uppercase;
+      padding-bottom: .1em;
+      background: linear-gradient(96deg, #FFFFFF 0%, #FFF6D8 16%, #F3D47C 38%, #D4AF37 62%, #F59E0B 84%, #E8C766 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 28px rgba(212, 175, 55, .3));
+    }
+
     /* Кнопки */
     .btn-gold {
       display: inline-flex;
@@ -91,6 +130,25 @@
       filter: saturate(1.06);
     }
     .btn-gold:active { transform: translateY(0); }
+
+    /* Увеличенная главная кнопка «Записаться на пробный урок» (правка заказчика) */
+    .btn-hero {
+      gap: .8rem;
+      padding: 1.15rem 1.8rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .005em;
+      box-shadow: 0 16px 45px -12px rgba(212, 175, 55, .65), inset 0 1px 0 rgba(255, 255, 255, .45);
+    }
+    .btn-hero:hover {
+      box-shadow: 0 22px 55px -12px rgba(245, 158, 11, .7), inset 0 1px 0 rgba(255, 255, 255, .45);
+    }
+    @media (min-width: 640px) {
+      .btn-hero {
+        padding: 1.25rem 2.6rem;
+        font-size: 1.125rem;
+      }
+    }
 
     .btn-ghost {
       display: inline-flex;
@@ -317,45 +375,34 @@
         <div class="grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
 
           <div class="reveal">
-            <p class="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/5 px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-gold">
-              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
-              Брянск · Фокина, 14
+            <!-- НАЗВАНИЕ ШКОЛЫ КРУПНО (правка заказчика):
+                 сверху — белая строка, ниже — крупный золотой «логотип».
+                 Текст можно поменять прямо здесь. -->
+            <p class="brand-lockup" aria-label="Школа вокала и актёрского мастерства «Своя атмосфера»">
+              <span class="brand-lockup__top">Школа вокала и актёрского мастерства</span>
+              <span class="brand-lockup__name">«Своя атмосфера»</span>
             </p>
 
-            <h1 class="mt-6 font-display text-[2.1rem] font-extrabold leading-[1.07] tracking-tight sm:text-5xl lg:text-[3.75rem] xl:text-[4.2rem]">
+            <h1 class="mt-5 font-display text-[2.1rem] font-extrabold leading-[1.07] tracking-tight sm:text-5xl lg:text-[3.75rem] xl:text-[4.2rem]">
               Открой в себе талант петь
               <span class="gold-text block">в своей атмосфере</span>
             </h1>
 
-            <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Школа вокала и развития в Брянске. Учим с нуля взрослых и детей вокалу, гитаре
-              и актёрскому мастерству, собираем уютные квартирники на Фокина, 14
-              и выводим учеников на большие сцены города.
+            <!-- Текст под заголовком (формулировка согласована с заказчиком) -->
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Учим с нуля взрослых и детей вокалу, актёрскому мастерству, гитаре.
+              Собираем уютные квартирники и выводим учеников на большие сцены города.
             </p>
 
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="#booking" class="btn-gold">
+            <!-- Главная кнопка первого экрана: увеличенный размер (класс btn-hero) -->
+            <div class="mt-9">
+              <a href="#booking" class="btn-gold btn-hero w-full sm:w-auto">
                 Записаться на пробный урок
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6"></path>
                 </svg>
               </a>
-              <a href="#gallery" class="btn-ghost">
-                <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                  <circle cx="8.5" cy="9.5" r="1.5"></circle>
-                  <path d="M21 15l-5-5L5 20"></path>
-                </svg>
-                Фото и атмосфера
-              </a>
             </div>
-
-            <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-slate-400">
-              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6L9 17l-5-5"></path>
-              </svg>
-              Первое занятие — знакомство, диагностика голоса и первые шаги. Без опыта и «особых данных».
-            </p>
           </div>
 
           <!-- Карточка с логотипом школы -->
